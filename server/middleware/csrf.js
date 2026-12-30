@@ -16,14 +16,16 @@ export function verifySameOrigin(req, res, next) {
   }
 
   const allowedOrigins = new Set([
-    env.CLIENT_ORIGIN,
+    env.CLIENT_ORIGIN.replace(/\/+$/, ''),
     `http://localhost:${env.PORT}`,
     `http://127.0.0.1:${env.PORT}`,
     'http://localhost:5173',
     'http://127.0.0.1:5173',
   ]);
 
-  if (allowedOrigins.has(origin)) {
+  // Also allow requests from the same site that is serving this API
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  if (allowedOrigins.has(origin) || origin === `https://${host}`) {
     return next();
   }
 
