@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy-deep: #651D32;
+  --color-burgundy-wine: #842D49;
+  --color-blush-pink: #F4C9D4;
+  --color-soft-pink: #FBE5EA;
+  --color-cream: #FFF8F5;
+  --color-muted-rose: #B77A8C;
+  --color-dark-text: #39232B;
+  --color-ivory: #FFFCFA;
+
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --burgundy-deep: #651D32;
+  --burgundy-wine: #842D49;
+  --blush-pink: #F4C9D4;
+  --soft-pink: #FBE5EA;
+  --cream: #FFF8F5;
+  --ivory: #FFFCFA;
+  --muted-rose: #B77A8C;
+  --dark-text: #39232B;
+
+  --shadow-petal: 0 10px 30px -12px rgba(101, 29, 50, 0.12), 0 2px 10px -4px rgba(183, 122, 140, 0.14);
+  --shadow-petal-hover: 0 18px 38px -14px rgba(101, 29, 50, 0.2), 0 6px 16px -6px rgba(183, 122, 140, 0.22);
+  --shadow-keepsake: 0 20px 50px -18px rgba(101, 29, 50, 0.16), 0 4px 14px -6px rgba(132, 45, 73, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  background-color: var(--cream);
+  color: var(--dark-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cream);
+  color: var(--dark-text);
+  min-block-size: 100dvh;
+  overflow-x: clip;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Delicate cream paper backdrop with whisper-soft blush watercolor blooms */
+  background-image:
+    radial-gradient(ellipse 60% 45% at 8% 6%, rgba(244, 201, 212, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 40% at 92% 18%, rgba(251, 229, 234, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 45% at 15% 88%, rgba(251, 229, 234, 0.45) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 45% at 88% 85%, rgba(244, 201, 212, 0.22) 0%, transparent 70%),
+    radial-gradient(rgba(183, 122, 140, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 34px 34px;
+  background-attachment: fixed;
+}
+
+/* Custom rose scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--blush-pink);
+  border-radius: 999px;
+  border: 2px solid var(--cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-rose);
+}
+
+/* Typography utilities */
+.font-script {
+  font-family: var(--font-script);
+}
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Seamless blending for watercolor illustrations painted on #FFF8F5 */
+.illustration-blend {
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+  display: block;
+}
+
+/* Accessible focus rings */
+@layer base {
+  :is(a, button, input, textarea, select):focus-visible {
+    outline: 2.5px solid var(--burgundy-wine);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Scrapbook lined diary paper for journal writing */
+  .diary-paper {
+    background-color: #FFFCFA;
+    background-image:
+      linear-gradient(to right, transparent 28px, rgba(244, 201, 212, 0.48) 28px, rgba(244, 201, 212, 0.48) 29px, transparent 29px),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(183, 122, 140, 0.18) 31px,
+        rgba(183, 122, 140, 0.18) 32px
+      );
+    line-height: 32px;
+  }
+
+  /* Soft scrapbook cards */
+  .scrapbook-card {
+    background: rgba(255, 252, 250, 0.92);
+    border: 1px solid rgba(244, 201, 212, 0.9);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-petal);
+    backdrop-filter: blur(6px);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms ease;
+  }
+
+  .scrapbook-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-petal-hover);
+    border-color: rgba(183, 122, 140, 0.72);
+  }
+
+  /* Delicate stitched ribbon inner border effect */
+  .stitched-border {
+    position: relative;
+  }
+  .stitched-border::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: calc(1.5rem - 6px);
+    border: 1px dashed rgba(183, 122, 140, 0.32);
+    pointer-events: none;
+  }
+
+  /* Primary & Secondary Romantic Buttons */
+  .btn-burgundy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.72rem 1.75rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #651D32 0%, #842D49 100%);
+    color: #FFF8F5;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    border: 1px solid #651D32;
+    box-shadow: 0 10px 24px -10px rgba(101, 29, 50, 0.5);
+    cursor: pointer;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease,
+      filter 220ms ease;
+  }
+  .btn-burgundy:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -10px rgba(101, 29, 50, 0.6);
+    filter: brightness(1.06);
+  }
+  .btn-burgundy:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .btn-burgundy:disabled {
+    opacity: 0.68;
+    cursor: not-allowed;
+  }
+
+  .btn-blush {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.72rem 1.75rem;
+    border-radius: 999px;
+    background: rgba(255, 252, 250, 0.92);
+    color: #651D32;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    border: 1.5px solid #B77A8C;
+    box-shadow: 0 6px 18px -10px rgba(132, 45, 73, 0.25);
+    cursor: pointer;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+  .btn-blush:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--soft-pink);
+    border-color: #842D49;
+    box-shadow: 0 10px 22px -10px rgba(101, 29, 50, 0.28);
+  }
+
+  /* Modern accessible form inputs */
+  .diary-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.72rem 1rem;
+    font: inherit;
+    font-size: max(1rem, 1em);
+    color: var(--dark-text);
+    background-color: #FFFCFA;
+    border: 1.5px solid rgba(183, 122, 140, 0.55);
+    border-radius: 0.95rem;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+  .diary-input::placeholder {
+    color: rgba(183, 122, 140, 0.78);
+  }
+  .diary-input:hover {
+    border-color: rgba(132, 45, 73, 0.72);
+  }
+  .diary-input:focus {
+    border-color: var(--burgundy-wine);
+    box-shadow: 0 0 0 4px rgba(244, 201, 212, 0.45);
+    outline: none;
+    background-color: #FFFFFF;
+  }
+  /* Non-intrusive validation styling per modern-web-guidance */
+  .diary-input:user-invalid {
+    border-color: #9e2a45;
+    background-color: #FFF5F7;
+  }
+}
+
+/* Visually hidden helper (accessible to screen readers) */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Responsive 12-Month Grid using CSS Grid & Subgrid */
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 1.5rem;
+  grid-auto-rows: auto;
+}
+
+@media (min-width: 1120px) {
+  .months-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.month-card-link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 1.5rem;
+  container-type: inline-size;
+}
+.month-card-link:focus-visible {
+  outline: 2.5px solid var(--burgundy-deep);
+  outline-offset: 4px;
+}
+
+.month-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.55rem;
+  padding: 1.35rem 1.25rem 1.25rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(175deg, rgba(255, 252, 250, 0.96) 0%, rgba(251, 229, 234, 0.36) 100%);
+  border: 1px solid rgba(244, 201, 212, 0.95);
+  box-shadow: var(--shadow-petal);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    background-color 260ms ease;
+}
+
+.month-card-link:hover .month-card,
+.month-card-link:focus-visible .month-card {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-petal-hover);
+  border-color: rgba(132, 45, 73, 0.45);
+}
+
+.month-card-link:hover .month-illustration {
+  transform: scale(1.06) rotate(-1.5deg);
+}
+
+.month-illustration {
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gentle animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(1deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+.animate-twinkle {
+  animation: twinkle 3.8s ease-in-out infinite;
+}
+.animate-fade-up {
+  animation: fadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Ribbon bookmark accent at top of cards */
+.ribbon-tab {
+  position: absolute;
+  top: -1px;
+  right: 1.25rem;
+  width: 24px;
+  height: 30px;
+  background: linear-gradient(180deg, #842D49 0%, #651D32 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  opacity: 0.85;
+  box-shadow: 0 4px 8px rgba(101, 29, 50, 0.16);
+}
